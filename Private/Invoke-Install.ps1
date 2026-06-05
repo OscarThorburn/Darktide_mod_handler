@@ -6,6 +6,10 @@ function Invoke-Install {
     $DownloadsFolder = $Config.DownloadsFolder
     $ModsFolder      = $Config.ModsFolder
 
+    # Always back up before making any changes
+    Invoke-Backup
+    Write-Host ''
+
     foreach ($Folder in @($DownloadsFolder, $ModsFolder)) {
         if (-not (Test-Path $Folder)) {
             Write-Error "Folder not found: $Folder"
